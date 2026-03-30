@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  auth0Id      String   @unique
+  email        String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  scores       Score[]
+}
+
+model Score {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  createdAt       DateTime @default(now())
+  jobTitle        String?
+  jobCompany      String?
+  jobLocation     String?
+  totalScore      Int
+  keywordMatch    Int
+  skillsScore     Int
+  titleScore      Int
+  educationScore  Int
+  formattingScore Int
+  quantScore      Int
+}
+
